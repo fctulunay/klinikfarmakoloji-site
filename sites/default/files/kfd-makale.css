@@ -76,6 +76,17 @@
 .field--name-body td p, .field--name-body th p{ margin: 0 !important; line-height: 1.45 !important; }
 .field--name-body tr:first-child td{ background: #f5eee0; }
 
+/* framed plain-language summary box ("KISACA") at the top of an article */
+.field--name-body div.kfd-ozet{
+  border: 2px solid #3A7CC4; background: #F1F7FD; border-radius: 8px;
+  padding: .8em 1.1em .4em !important; margin: 0 0 1.2em !important;
+}
+.field--name-body div.kfd-ozet > p:first-child{
+  font-weight: bold; color: #C0393F; font-size: 1.05em !important; margin: 0 0 .5em !important; text-indent: 0 !important;
+}
+.field--name-body div.kfd-ozet ul{ margin: 0 0 .4em 1.1em !important; }
+.field--name-body div.kfd-ozet li{ font-size: .95em; line-height: 1.5 !important; margin: 0 0 .35em !important; }
+
 @media (max-width: 600px){
   .field--name-body{ font-size: 16px; }
   .field--name-body ul, .field--name-body ol{ margin-left: .8em !important; }

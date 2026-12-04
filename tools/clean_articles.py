@@ -64,10 +64,12 @@ def clean_style(el, soup):
     if re.search(r'text-decoration[^;]*underline', st) and el.name != 'u' and el.name != 'a': wraps.append('u')
     center = re.search(r'text-align\s*:\s*center', st) or (el.get('align') or '').lower() == 'center'
     keep = KEEP_ATTR.get(el.name, set())
+    box = el.name == 'div' and 'kfd-ozet' in (el.get('class') or [])
     for at in list(el.attrs):
         if at not in keep: del el[at]
     if center and el.name in ('p', 'div', 'h1', 'h2', 'h3', 'h4', 'td', 'th'):
         el['class'] = ['kfd-center']
+    if box: el['class'] = ['kfd-ozet']   # framed summary box at the top of an article
     if wraps and el.name not in BLOCKS and el.name not in ('img', 'br'):
         inner = el
         for w in wraps:
@@ -129,6 +131,7 @@ def clean_body(inner, title):
         if not sp.attrs: sp.unwrap()
     # divs that only hold inline content act as paragraphs
     for d in list(soup.find_all('div')):
+        if 'kfd-ozet' in (d.get('class') or []): continue
         if not d.find(BLOCKS): d.name = 'p'
         else: d.unwrap()
     # merge nested identical inline tags (<b><b>x</b></b>)

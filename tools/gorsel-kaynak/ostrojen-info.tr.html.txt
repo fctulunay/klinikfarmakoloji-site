@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1080px;background:#FFFFFF;font-family:"DejaVu Serif",Georgia,serif;color:#2B1A1A;position:relative;overflow:hidden}
+.head{background:#DCEAF8;color:#1F4E8C;height:190px;padding:26px 48px;position:relative}
+.head .tag{display:inline-block;background:#F8D3D5;color:#B3262E;font-family:"DejaVu Sans",sans-serif;font-weight:bold;font-size:17px;letter-spacing:2px;padding:5px 14px;border-radius:3px}
+.head h1{max-width:840px;font-size:50px;letter-spacing:1px;margin-top:14px}
+.head p{font-size:22px;font-style:italic;color:#C0393F;margin-top:6px}
+.brain{position:absolute;right:46px;top:30px;width:130px;height:130px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;padding:26px 36px 0}
+.p{background:#FFFFFF;border:3px solid;border-radius:14px;padding:16px 16px 14px;height:342px;position:relative}
+.p .ic{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.p h3{font-size:19px;line-height:1.2;margin-bottom:6px}
+.p .big{font-size:46px;font-weight:bold;line-height:1}
+.p .t{font-size:16px;line-height:1.35;font-family:"DejaVu Sans",sans-serif;color:#3A2A2A}
+.c1{border-color:#E9888C;background:#FFF3F3}.c1 .ic{background:#D2474D}.c1 .big,.c1 h3{color:#D2474D}
+.c2{border-color:#8DB7E6;background:#F1F7FD}.c2 .ic{background:#3A7CC4}.c2 .big,.c2 h3{color:#3A7CC4}
+.c3{border-color:#E9888C;background:#FFF3F3}.c3 .ic{background:#D9545A}.c3 .big,.c3 h3{color:#D9545A}
+.c4{border-color:#8DB7E6;background:#F1F7FD}.c4 .ic{background:#2F6DB5}.c4 .big,.c4 h3{color:#2F6DB5}
+.c5{border-color:#8DB7E6;background:#F1F7FD}.c5 .ic{background:#2B78C9}.c5 .big,.c5 h3{color:#2B78C9}
+.c6{border-color:#E9888C;background:#FDE7E7}.c6 .ic{background:#C93C43}.c6 h3{color:#C93C43}
+.quote{position:absolute;left:0;right:0;bottom:46px;background:#F8D3D5;color:#A82830;padding:16px 48px;font-size:22px;font-style:italic;text-align:center}
+.foot{position:absolute;left:0;right:0;bottom:0;height:46px;background:#DCEAF8;color:#1F4E8C;font-family:"DejaVu Sans",sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;padding:0 48px;letter-spacing:1px}
+</style></head><body>
+<div class="head">
+ <span class="tag">HABER · NÖROLOJİ / KADIN SAĞLIĞI</span>
+ <h1>ÖSTROJEN VE KADIN BEYNİ</h1>
+ <p>Ömür boyu östrojen maruziyeti beyin damarlarını koruyor mu?</p>
+ <svg class="brain" viewBox="0 0 100 100" fill="none" stroke="#E0646A" stroke-width="3.5" stroke-linecap="round">
+  <path d="M50 18c-6-8-20-8-24 2-10 0-16 10-12 18-8 6-6 20 4 22-2 10 8 18 18 14 4 8 14 8 14-2V18z"/>
+  <path d="M50 18c6-8 20-8 24 2 10 0 16 10 12 18 8 6 6 20-4 22 2 10-8 18-18 14-4 8-14 8-14-2"/>
+  <path d="M30 40c6 0 8 6 14 4M28 60c8-2 10 4 16 2M70 40c-6 0-8 6-14 4M72 60c-8-2-10 4-16 2"/>
+ </svg>
+</div>
+<div class="grid">
+ <div class="p c1"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M14 20c0-3 1.5-5 3-5s4 1 4 5"/></svg></div>
+  <h3>Çalışma</h3><div class="big">352</div>
+  <div class="t">Bilişsel olarak sağlıklı, 70 yaşında İsveçli kadın (Göteborg H70-1944 kohortu). Beyin MR'ı 70 yaşta, izlem MR'ı 5 yıl sonra (n=205). <i>Neurology</i>, Kasım 2026.</div></div>
+ <div class="p c2"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+  <h3>Üreme dönemi (ort. 37 yıl)</h3><div class="big">%8<span style="display:none">pct</span></div>
+  <div class="t">Menarştan menopoza geçen her ek yıl, 2 veya daha fazla küçük damar hastalığı belirtisi taşıma olasılığında %8 düşüşle ilişkili. Geç menopoz: daha az laküner enfarkt.</div></div>
+ <div class="p c3"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="9" width="16" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M10 8l4 8"/></svg></div>
+  <h3>Menopoz hormon tedavisi</h3><div class="big">%59<span style="display:none">pct</span></div>
+  <div class="t">Kullananlarda yüksek küçük damar hastalığı yükü olasılığı %59 daha düşük; mikrokanama ve perivasküler boşluk daha az; beyaz cevher bütünlüğü daha iyi.</div></div>
+ <div class="p c4"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg></div>
+  <h3>Hap + hormon tedavisi birlikte</h3><div class="big">%69<span style="display:none">pct</span></div>
+  <div class="t">Hem doğum kontrol hapı hem menopoz hormon tedavisi kullananlarda hiç kullanmayanlara göre en düşük damar hasarı olasılığı ve en iyi beyaz cevher yapısı.</div></div>
+ <div class="p c5"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 3c0 6 10 6 10 12S7 15 7 21M17 3c0 6-10 6-10 12s10 0 10 6M8 7h8M8 17h8"/></svg></div>
+  <h3>APOE-ε4 taşıyıcıları</h3><div class="big">≈1/3</div>
+  <div class="t">Alzheimer riski genine sahip kadınlarda hormon tedavisi, Alzheimer'a duyarlı korteks bölgelerinde daha kalın gri madde ile ilişkili (sınırda anlamlılık).</div></div>
+ <div class="p c6"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></div>
+  <h3>Ama dikkat!</h3>
+  <div class="t">• Gözlemsel çalışma: neden-sonuç kanıtlamaz<br>• MR bulgusu demans demek değil<br>• Hormonun türü, dozu, yolu, süresi bilinmiyor<br>• 5 yıllık izlemde anlamlı fark yok<br>• Randomize WHIMS: 65 yaş üstünde demans riski arttı</div></div>
+</div>
+<div class="quote">"İlişki kanıt değildir: hormon tedavisi demansı önlemek için reçete edilmez."</div>
+<div class="foot"><span>klinikfarmakoloji.com</span><span>Kaynak: Lorenzon ve ark., Neurology 2026</span></div>
+</body></html>
