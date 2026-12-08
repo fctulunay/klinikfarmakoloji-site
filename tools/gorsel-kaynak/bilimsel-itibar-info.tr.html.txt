@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1080px;padding-top:34px;background:#F7F9FC;font-family:"Liberation Serif",serif;color:#1B2A41;position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;background:
+ radial-gradient(circle at 92% 8%,rgba(178,34,34,.07) 0 180px,transparent 181px),
+ radial-gradient(circle at 4% 96%,rgba(31,58,104,.07) 0 220px,transparent 221px);}
+.head{position:relative;margin:0 40px;padding:24px 30px 22px;background:#FFFFFF;border:3px solid #1F3A68;border-radius:18px;text-align:center;box-shadow:0 6px 0 #1F3A68}
+.kicker{font-size:19px;letter-spacing:4px;color:#B22222;font-weight:bold;text-transform:uppercase}
+h1{font-size:50px;white-space:nowrap;line-height:1.05;margin:6px 0 8px;color:#1F3A68;letter-spacing:1px}
+.sub{font-size:22px;color:#46546B;font-style:italic}
+.grid{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin:32px 40px 0}
+.card{background:#fff;border-radius:16px;border:2.5px solid;padding:18px 18px 16px;min-height:208px;position:relative}
+.card.r{border-color:#B22222}.card.b{border-color:#1F3A68}
+.ic{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.r .ic{background:#FBE7E7}.b .ic{background:#E5ECF7}
+.big{font-size:54px;font-weight:bold;line-height:1}
+.r .big{color:#B22222}.b .big{color:#1F3A68}
+.lbl{font-size:19px;line-height:1.25;margin-top:6px;color:#26344A}
+.wide{grid-column:span 2}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;margin-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.bar .v{font-size:17px;font-weight:bold;margin-bottom:3px}
+.bar .c{width:100%;border-radius:6px 6px 0 0}
+.bar .y{font-size:14px;color:#46546B;margin-top:4px}
+.shift{display:flex;gap:10px;align-items:center;margin-top:10px}
+.col{flex:1;border-radius:10px;padding:8px 10px}
+.col h4{font-size:15px;letter-spacing:1px;margin-bottom:4px}
+.col p{font-size:17px;line-height:1.3}
+.old{background:#E5ECF7}.old h4{color:#1F3A68}
+.new{background:#FBE7E7}.new h4{color:#B22222}
+.arrow{font-size:30px;color:#B22222;font-weight:bold}
+.quote{position:relative;margin:44px 40px 0;background:#1F3A68;color:#fff;border-radius:14px;padding:18px 30px;text-align:center;font-size:24px;font-style:italic;line-height:1.3}
+.quote b{color:#FFD6D6;font-style:normal;font-size:30px;vertical-align:-6px;margin:0 6px}
+.foot{position:absolute;left:40px;right:40px;top:1024px;display:flex;justify-content:space-between;font-size:16px;color:#46546B}
+.foot .brand{font-weight:bold;color:#B22222;font-size:19px;letter-spacing:.5px}
+</style></head><body><div class="bg"></div>
+<div class="head">
+ <div class="kicker">Araştırma Bütünlüğü Dosyası</div>
+ <h1>TÜRKİYE’NİN BİLİMSEL İTİBARI</h1>
+ <div class="sub">Tıbbi yayınlarda geri çekmeler ve cevapsız sorular</div>
+</div>
+<div class="grid">
+ <div class="card r">
+  <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B22222" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13l6 6M15 13l-6 6"/></svg></div>
+  <div class="big">30 → 4</div>
+  <div class="lbl">Anesteziyoloji dosyası (2026): 30 makale işaretlendi, 4’ü geri çekildi</div>
+ </div>
+ <div class="card b">
+  <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3A68" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+  <div class="big">307</div>
+  <div class="lbl">Türkiye adresli sağlık bilimleri geri çekmesi (Retraction Watch)</div>
+ </div>
+ <div class="card r">
+  <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B22222" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+  <div class="big">5 yıl</div>
+  <div class="lbl">2021 uyarısından bu yana kamuya açık kurumsal açıklama yok</div>
+ </div>
+ <div class="card b wide">
+  <div class="lbl" style="margin:0;font-weight:bold;color:#1F3A68">Geri çekmelerin yarısı son dört yılda</div>
+  <div class="bars">
+   <div class="bar"><div class="v" style="color:#1F3A68">46</div><div class="c" style="height:36px;background:#8AA0C0"></div><div class="y">2000–2012</div></div>
+   <div class="bar"><div class="v" style="color:#1F3A68">57</div><div class="c" style="height:45px;background:#8AA0C0"></div><div class="y">2013–2018</div></div>
+   <div class="bar"><div class="v" style="color:#1F3A68">52</div><div class="c" style="height:41px;background:#8AA0C0"></div><div class="y">2019–2022</div></div>
+   <div class="bar"><div class="v" style="color:#B22222">152</div><div class="c" style="height:118px;background:#B22222"></div><div class="y">2023–2026</div></div>
+  </div>
+ </div>
+ <div class="card r">
+  <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B22222" stroke-width="2"><path d="M4 4h16v12H7l-3 3z"/><path d="M8 9h8M8 12h5"/></svg></div>
+  <div class="big">157</div>
+  <div class="lbl">klinik kılavuz belgesi, geri çekilmiş çalışmalarla bozulmuş kanıtı kullanmış (VITALITY, BMJ 2025)</div>
+ </div>
+ <div class="card b" style="grid-column:span 3;min-height:0">
+  <div class="lbl" style="margin:0;font-weight:bold;color:#1F3A68">Sorunun niteliği değişti</div>
+  <div class="shift">
+   <div class="col old"><h4>2000–2018</h4><p>Mükerrer yayın <b>%35</b> · İntihal <b>%22</b></p></div>
+   <div class="arrow">➜</div>
+   <div class="col new"><h4>2019–2026</h4><p>Veri ve görüntü sorunları <b>%57</b> · Paper mill ve hakem manipülasyonu <b>%46</b></p></div>
+  </div>
+ </div>
+</div>
+<div class="quote"><b>“</b>Bilimsel itibardan yararlanmak ile bilimsel sorumluluk üstlenmek birbirinden ayrılamaz.<b>”</b></div>
+<div class="foot"><span>Kaynak: Retraction Watch haberi ve veritabanı (27 Kasım 2026)</span><span class="brand">klinikfarmakoloji.com</span></div>
+</body></html>

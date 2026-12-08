@@ -246,5 +246,13 @@
     "title": "ÖSTROJEN VE KADIN BEYNİ",
     "image_750x400": "/sites/default/files/styles/manset_resim_stili_750x400/public/yazi-gorselleri/cms/ostrojen-kadin-beyni-infografik.png",
     "url": "/haber/ostrojen-ve-kadin-beyni"
+  },
+  "2026-12-08-turkiyenin-bilimsel-itibari.md": {
+    "hash": "41bccd765c9b1c379eca9e72e90f9f81ed75db0f",
+    "section": "aci-ilac",
+    "slug": "turkiye-nin-bilimsel-itibari",
+    "title": "TÜRKİYE’NİN BİLİMSEL İTİBARI",
+    "image_750x400": "/sites/default/files/styles/manset_resim_stili_750x400/public/yazi-gorselleri/cms/turkiyenin-bilimsel-itibari-infografik.png",
+    "url": "/aci-ilac/turkiye-nin-bilimsel-itibari"
   }
 }
