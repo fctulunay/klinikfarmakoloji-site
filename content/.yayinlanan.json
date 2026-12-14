@@ -262,5 +262,13 @@
     "title": "TIP EĞİTİMİ NEREYE GİDİYOR?",
     "image_750x400": "/sites/default/files/styles/manset_resim_stili_750x400/public/yazi-gorselleri/cms/tip-egitimi-nereye-gidiyor-infografik.png",
     "url": "/editorden/tip-egitimi-nereye-gidiyor"
+  },
+  "2026-12-14-sgk-geri-odemesine-giren-kanser-ilaclari.md": {
+    "hash": "9c586062a468fe93d52c8e97c24d3499953c494b",
+    "section": "aci-ilac",
+    "slug": "sgk-geri-odemesine-giren-kanser-ilaclari-ne-kadar-etkili-ne-kadar-maliyet-etkili",
+    "title": "SGK GERİ ÖDEMESİNE GİREN KANSER İLAÇLARI: NE KADAR ETKİLİ, NE KADAR MALİYET-ETKİLİ?",
+    "image_750x400": "/sites/default/files/styles/manset_resim_stili_750x400/public/yazi-gorselleri/cms/sgk-kanser-ilaclari-maliyet-etkililik-infografik.png",
+    "url": "/aci-ilac/sgk-geri-odemesine-giren-kanser-ilaclari-ne-kadar-etkili-ne-kadar-maliyet-etkili"
   }
 }

@@ -1,0 +1,90 @@
+import json, sys, html
+from playwright.sync_api import sync_playwright
+
+I18N = json.load(open(sys.argv[1], encoding='utf-8'))
+OUTDIR = sys.argv[2]
+BASE = 'sgk-kanser-ilaclari-maliyet-etkililik-infografik'
+
+FONTS = {
+    'zh': '"Noto Serif CJK SC","Liberation Serif",serif',
+    'ja': '"Noto Serif CJK JP","Liberation Serif",serif',
+    'hi': '"FreeSerif","Liberation Serif",serif',
+}
+
+CHECK = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#13214D"/><path d="M11 20.5l6 6 12-13" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+SCALE = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#13214D"/><g stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M20 9v21M10 13h20M14 30h12M10 13l-4 8M10 13l4 8M30 13l-4 8M30 13l4 8"/></g><path d="M6 21a4 3 0 0 0 8 0zM26 21a4 3 0 0 0 8 0z" fill="#fff"/></svg>'
+QUEST = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#13214D"/><text x="20" y="28" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff" font-family="Liberation Serif">?</text></svg>'
+PILL = '<svg viewBox="0 0 100 100"><g transform="rotate(-45 50 50)"><rect x="8" y="33" width="84" height="34" rx="17" fill="#fff"/><path d="M50 33h25a17 17 0 0 1 0 34H50z" fill="#BD1C26"/></g></svg>'
+
+CSS = '''
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1080px;background:#F9FAFE;font-family:FONT;color:#1F1F29;position:relative;overflow:hidden}
+.hd{height:175px;background:#13214D;display:flex;align-items:center;padding:0 30px 22px 34px;position:relative}
+.hd:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;background:#BD1C26}
+.pill{width:96px;height:96px;flex:none;margin-right:18px}
+.t1{overflow:hidden;font-size:44px;font-weight:bold;color:#fff;line-height:1.05;white-space:nowrap}
+.t2{overflow:hidden;font-size:40px;font-weight:bold;color:#FFCCC7;line-height:1.15;white-space:nowrap}
+.sub{overflow:hidden;position:absolute;left:20px;right:20px;bottom:7px;text-align:center;font-style:italic;font-size:17px;color:#CCD9F2;white-space:nowrap}
+.panels{position:absolute;top:200px;left:30px;right:30px}
+.p{border:3px solid;border-radius:16px;margin-bottom:12px;overflow:hidden}
+.ph{height:50px;display:flex;align-items:center;padding-left:16px;color:#fff;font-weight:bold;font-size:25px;white-space:nowrap}
+.ph span{display:block;flex:1;min-width:0;overflow:hidden;padding-right:10px}
+.ph svg{width:34px;height:34px;margin-right:12px;flex:none}
+.items{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;padding:8px 16px 4px 20px}
+.it{position:relative;padding-left:22px;height:76px}
+.it:before{content:"";position:absolute;left:2px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.nm{overflow:hidden;font-weight:bold;font-size:21px;color:#13214D;white-space:nowrap;line-height:1.2}
+.nt{font-size:16px;line-height:1.2;margin-top:3px;max-height:40px;overflow:hidden}
+.stats{position:absolute;left:30px;right:30px;top:var(--st);display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
+.s{background:#fff;border:2px solid #1A52A8;border-radius:12px;height:92px;text-align:center;padding:8px 10px 0}
+.s.r{border-color:#BD1C26}
+.big{overflow:hidden;font-size:25px;font-weight:bold;color:#1A52A8;white-space:nowrap}
+.s.r .big{color:#BD1C26}
+.sm{font-size:15px;line-height:1.2;margin-top:5px}
+.q{position:absolute;left:0;right:0;bottom:0;height:78px;background:#13214D;border-top:5px solid #BD1C26;text-align:center;padding-top:10px}
+.qt{overflow:hidden;margin:0 20px;font-style:italic;font-size:21px;color:#fff;white-space:nowrap}
+.ft{font-weight:bold;font-size:18px;color:#FFCCC7;margin-top:4px}
+'''
+
+FIT = '''
+function fit(sel){document.querySelectorAll(sel).forEach(function(e){
+  var s=parseFloat(getComputedStyle(e).fontSize);
+  while(e.scrollWidth>e.clientWidth+1 && s>9){s-=0.5;e.style.fontSize=s+'px';}});}
+function fitH(sel){document.querySelectorAll(sel).forEach(function(e){
+  var s=parseFloat(getComputedStyle(e).fontSize);
+  while(e.scrollHeight>e.clientHeight+1 && s>10){s-=0.5;e.style.fontSize=s+'px';}});}
+fit('.t1');fit('.t2');fit('.sub');fit('.ph span');fit('.nm');fit('.big');fit('.qt');
+fitH('.nt');fitH('.sm');
+'''
+
+def page(lang, d):
+    e = html.escape
+    groups = [('#1A52A8', '#E0EBFA', CHECK, d['g1'], d['items'][0:4]),
+              ('#DB614D', '#FEF2EE', SCALE, d['g2'], d['items'][4:9]),
+              ('#BD1C26', '#FCE8E8', QUEST, d['g3'], d['items'][9:11])]
+    ps = []
+    for col, bg, ic, title, items in groups:
+        its = ''.join(f'<div class="it" style="--c:{col}"><div class="nm">{e(n)}</div><div class="nt">{e(t)}</div></div>' for n, t in items)
+        ps.append(f'<div class="p" style="border-color:{col};background:{bg}"><div class="ph" style="background:{col}">{ic}<span>{e(title)}</span></div><div class="items">{its}</div></div>')
+    st = ''.join(f'<div class="s{" r" if i == 2 else ""}"><div class="big">{e(b)}</div><div class="sm" style="height:40px;overflow:hidden">{e(s)}</div></div>' for i, (b, s) in enumerate(d['stats']))
+    font = FONTS.get(lang, '"Liberation Serif",serif')
+    return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><style>{CSS.replace("FONT", font)}</style></head><body>
+<div class="hd"><div class="pill">{PILL}</div><div style="min-width:0;flex:1"><div class="t1">{e(d["t1"])}</div><div class="t2">{e(d["t2"])}</div></div><div class="sub">{e(d["sub"])}</div></div>
+<div class="panels">{"".join(ps)}</div>
+<div class="stats" style="--st:888px">{st}</div>
+<div class="q"><div class="qt">{e(d["quote"])}</div><div class="ft">klinikfarmakoloji.com</div></div>
+<script>{FIT}</script></body></html>'''
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    pg = b.new_page(viewport={'width': 1080, 'height': 1080})
+    for lang, d in I18N.items():
+        src = page(lang, d)
+        if lang == 'tr':
+            open(f'{OUTDIR}/kanser-maliyet-info.tr.html.txt', 'w', encoding='utf-8').write(src)
+        pg.set_content(src, wait_until='load')
+        pg.wait_for_timeout(150)
+        name = f'{BASE}.png' if lang == 'tr' else f'{BASE}.{lang}.png'
+        pg.screenshot(path=f'{OUTDIR}/{name}', clip={'x': 0, 'y': 0, 'width': 1080, 'height': 1080})
+        print(name)
+    b.close()
