@@ -270,5 +270,13 @@
     "title": "SGK GERİ ÖDEMESİNE GİREN KANSER İLAÇLARI: NE KADAR ETKİLİ, NE KADAR MALİYET-ETKİLİ?",
     "image_750x400": "/sites/default/files/styles/manset_resim_stili_750x400/public/yazi-gorselleri/cms/sgk-kanser-ilaclari-maliyet-etkililik-infografik.png",
     "url": "/aci-ilac/sgk-geri-odemesine-giren-kanser-ilaclari-ne-kadar-etkili-ne-kadar-maliyet-etkili"
+  },
+  "2026-12-16-migren-ve-botox.md": {
+    "hash": "3229d99d353d0d7093396b1ad1b3e705d11bf67d",
+    "section": "aci-ilac",
+    "slug": "migren-ve-botox",
+    "title": "MİGREN VE BOTOX",
+    "image_750x400": "/sites/default/files/styles/manset_resim_stili_750x400/public/yazi-gorselleri/cms/migren-ve-botox-infografik.png",
+    "url": "/aci-ilac/migren-ve-botox"
   }
 }

@@ -1,0 +1,80 @@
+import json, sys
+from PIL import Image, ImageDraw, ImageFont
+I=json.load(open('info_i18n.json',encoding='utf-8'))
+W=H=1080; S=2
+DJ="/usr/share/fonts/truetype/dejavu/DejaVuSerif"
+CJK="/usr/share/fonts/opentype/noto/NotoSerifCJK-%s.ttc"; FS="/usr/share/fonts/truetype/freefont/FreeSerif%s.ttf"
+def mkf(lang):
+    def f(sz,b=False):
+        sz=int(sz*S)
+        if lang in('zh','ja'): return ImageFont.truetype(CJK%('Bold' if b else 'Regular'),sz,index=2 if lang=='zh' else 0)
+        if lang=='hi': return ImageFont.truetype(FS%('Bold' if b else ''),int(sz*1.12),layout_engine=ImageFont.Layout.RAQM)
+        return ImageFont.truetype(DJ+('-Bold' if b else '')+'.ttf',sz)
+    return f
+NAVY="#0E2A4F"; RED="#C0392B"; BLUE="#1F5FA8"; DRED="#8E1F17"
+R=lambda x:int(x*S)
+def wrap(d,text,font,maxw,cjk):
+    toks=list(text) if cjk else text.split(' '); lines=[]; cur=''
+    for t in toks:
+        trial=(cur+t) if cjk else (cur+' '+t if cur else t)
+        if d.textlength(trial,font=font)<=maxw: cur=trial
+        else: lines.append(cur); cur=t
+    lines.append(cur); return [l for l in lines if l]
+def icon(d,cx,cy,kind,col):
+    r=34; d.ellipse([R(cx-r),R(cy-r),R(cx+r),R(cy+r)],fill=col); w="white"; lw=R(5)
+    if kind=="cal":
+        d.rectangle([R(cx-17),R(cy-14),R(cx+17),R(cy+18)],outline=w,width=lw); d.line([R(cx-17),R(cy-4),R(cx+17),R(cy-4)],fill=w,width=lw)
+        d.line([R(cx-8),R(cy-20),R(cx-8),R(cy-10)],fill=w,width=lw); d.line([R(cx+8),R(cy-20),R(cx+8),R(cy-10)],fill=w,width=lw)
+    elif kind=="pill":
+        d.rounded_rectangle([R(cx-20),R(cy-10),R(cx+20),R(cy+10)],radius=R(10),outline=w,width=lw); d.line([R(cx),R(cy-10),R(cx),R(cy+10)],fill=w,width=lw)
+    elif kind=="x":
+        d.line([R(cx-14),R(cy-14),R(cx+14),R(cy+14)],fill=w,width=R(6)); d.line([R(cx-14),R(cy+14),R(cx+14),R(cy-14)],fill=w,width=R(6))
+    elif kind=="ppl":
+        for dx in (-11,11):
+            d.ellipse([R(cx+dx-6),R(cy-18),R(cx+dx+6),R(cy-6)],fill=w); d.pieslice([R(cx+dx-11),R(cy-2),R(cx+dx+11),R(cy+20)],180,360,fill=w)
+    elif kind=="gavel":
+        d.polygon([(R(cx-18),R(cy-6)),(R(cx-6),R(cy-18)),(R(cx+4),R(cy-8)),(R(cx-8),R(cy+4))],fill=w)
+        d.line([R(cx-2),R(cy-2),R(cx+16),R(cy+16)],fill=w,width=R(6)); d.line([R(cx-20),R(cy+20),R(cx+4),R(cy+20)],fill=w,width=lw)
+    elif kind=="check":
+        d.line([R(cx-14),R(cy),R(cx-4),R(cy+12)],fill=w,width=R(6)); d.line([R(cx-4),R(cy+12),R(cx+16),R(cy-12)],fill=w,width=R(6))
+def render(lang,out):
+    T=I[lang]; f=mkf(lang); cjk=lang in('zh','ja')
+    img=Image.new("RGB",(W*S,H*S),"#F4F6FA"); d=ImageDraw.Draw(img)
+    def ctext(y,t,font,fill):
+        w=d.textlength(t,font=font); d.text(((W*S-w)/2,R(y)),t,font=font,fill=fill)
+    d.rectangle([0,0,R(W),R(190)],fill=NAVY); d.rectangle([0,R(186),R(W),R(194)],fill=RED)
+    sz=64
+    while d.textlength(T['t'],font=f(sz,True))>R(1000): sz-=1
+    ctext(32,T['t'],f(sz,True),"white")
+    sz=30
+    while d.textlength(T['s'],font=f(sz))>R(1000): sz-=1
+    ctext(118,T['s'],f(sz),"#DCE6F5")
+    cols=[BLUE,RED,RED,BLUE,RED,BLUE]; ics=["cal","pill","x","ppl","gavel","check"]
+    pw,ph=490,205; xs=[40,550]; y0=218; gap=18
+    for i,(big,txt) in enumerate(T['p']):
+        x=xs[i%2]; y=y0+(i//2)*(ph+gap); col=cols[i]
+        d.rounded_rectangle([R(x),R(y),R(x+pw),R(y+ph)],radius=R(18),fill="white",outline=col,width=R(4))
+        d.rounded_rectangle([R(x),R(y),R(x+14),R(y+ph)],radius=R(6),fill=col)
+        icon(d,x+68,y+62,ics[i],col)
+        sz=52
+        while d.textlength(big,font=f(sz,True))>R(pw-140) and sz>24: sz-=1
+        bb=d.textbbox((0,0),big,font=f(sz,True)); d.text((R(x+120),R(y+62)-(bb[1]+bb[3])/2),big,font=f(sz,True),fill=col)
+        fs=22
+        while True:
+            lines=wrap(d,txt,f(fs),R(pw-60),cjk)
+            if len(lines)<=3 or fs<=15: break
+            fs-=0.5
+        lh=fs*1.38
+        for k,t in enumerate(lines):
+            d.text((R(x+34),R(y+106+k*lh)),t,font=f(fs),fill="#1E2833")
+    qy=y0+3*(ph+gap)+4
+    d.rectangle([0,R(qy),R(W),R(qy+100)],fill=DRED)
+    for k,q in enumerate((T['q1'],T['q2'])):
+        sz=26
+        while d.textlength(q,font=f(sz,True))>R(1030): sz-=0.5
+        ctext(qy+14+k*40,q,f(sz,True),"white")
+    d.rectangle([0,R(qy+100),R(W),R(H)],fill=NAVY)
+    ctext(qy+128,"klinikfarmakoloji.com",mkf('en')(24,True),"#DCE6F5")
+    img.resize((W,H),Image.LANCZOS).save(out)
+for lang in I:
+    render(lang,f'out_{lang}.png')
