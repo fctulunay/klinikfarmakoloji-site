@@ -1,0 +1,282 @@
+{
+ "tr": {
+  "t1": "İLAÇ ŞİRKETLERİ",
+  "t2": "KİME, NE KADAR ÖDÜYOR?",
+  "ban": "HASTANIN BİLMEYE HAKKI VAR!",
+  "co": [
+   "İLAÇ",
+   "ŞİRKETİ"
+  ],
+  "rx": "REÇETE",
+  "rc": [
+   "Hekim",
+   "Hastane",
+   "Hasta derneği"
+  ],
+  "h1": "ÖDEME–REÇETE İLİŞKİSİ",
+  "big": "%88",
+  "x1": "36 çalışmadaki 101 analizin 89'unda şirket ödemeleri ile reçeteleme arasında pozitif ilişki bulundu.",
+  "n1": "Gözlemsel veriler; tek başına nedensellik kanıtı değildir.",
+  "h2": "BİRLEŞİK KRALLIK: KÜÇÜK ÖDEMELER GÖRÜNMEZ",
+  "x2": "50 sterlinin altındaki her aktarım bildirim dışında. Yıllık toplam birleştirilmiyor.",
+  "eq": "20 × £45 = £900",
+  "s2": "Her aktarım eşik altında: bildirim dışı.*",
+  "n2": "*Varsayımsal örnek; menfaatin izinli olduğu anlamına gelmez.",
+  "h3": "TÜRKİYE: BİLDİRİM VAR, AÇIK VERİ YOK",
+  "x3": "Hastalar, şirketlerin hekimlere ve kurumlara bildirdiği ödemeleri isimle sorgulayamıyor.",
+  "bd": "NE İSTİYORUZ?",
+  "b": [
+   "İsim ve kurum bazında açık veri",
+   "Küçük ödemeler için yıllık toplam",
+   "Bağımsız denetim ve yaptırım"
+  ],
+  "cl": "ŞEFFAFLIK GÖNÜLLÜLÜĞE BIRAKILAMAZ.",
+  "st": "Ödeme almak tek başına yolsuzluk değildir. Mali ilişkiler hastadan saklanmamalıdır.",
+  "src": "Kaynaklar: Mitchell ve ark., Ann Intern Med, 2021 • UK Department of Health and Social Care, 15 Aralık 2026"
+ },
+ "en": {
+  "t1": "PHARMA PAYMENTS:",
+  "t2": "WHO GETS PAID, AND HOW MUCH?",
+  "ban": "PATIENTS HAVE A RIGHT TO KNOW!",
+  "co": [
+   "PHARMA",
+   "COMPANY"
+  ],
+  "rx": "PRESCRIPTION",
+  "rc": [
+   "Doctor",
+   "Hospital",
+   "Patient group"
+  ],
+  "h1": "PAYMENTS AND PRESCRIBING",
+  "big": "88%",
+  "x1": "89 of 101 analyses across 36 studies found a positive association between industry payments and prescribing.",
+  "n1": "Observational evidence; does not, by itself, prove causation.",
+  "h2": "UK: SMALL PAYMENTS GO UNREPORTED",
+  "x2": "Each transfer below £50 is exempt. Transfers are not added up over the year.",
+  "eq": "20 × £45 = £900",
+  "s2": "Each transfer is below the threshold: exempt.*",
+  "n2": "*Hypothetical example; exemption does not mean the benefit is permitted.",
+  "h3": "TÜRKİYE: REPORTED, BUT NOT PUBLIC",
+  "x3": "Patients cannot search by name for industry payments reported to the regulator.",
+  "bd": "WHAT MUST CHANGE?",
+  "b": [
+   "Public data by recipient and institution",
+   "Annual aggregation of small payments",
+   "Independent oversight and penalties"
+  ],
+  "cl": "TRANSPARENCY CANNOT BE OPTIONAL.",
+  "st": "Receiving payments is not, by itself, corruption. Financial ties should be disclosed to patients.",
+  "src": "Sources: Mitchell et al., Ann Intern Med, 2021 • UK Department of Health and Social Care, 15 Dec 2026"
+ },
+ "de": {
+  "t1": "PHARMAZAHLUNGEN:",
+  "t2": "WER BEKOMMT WIE VIEL?",
+  "ban": "PATIENTEN HABEN EIN RECHT AUF WISSEN!",
+  "co": [
+   "PHARMA-",
+   "UNTERNEHMEN"
+  ],
+  "rx": "REZEPT",
+  "rc": [
+   "Arzt",
+   "Krankenhaus",
+   "Patientenverband"
+  ],
+  "h1": "ZAHLUNGEN UND VERORDNUNGEN",
+  "big": "88 %",
+  "x1": "89 von 101 Analysen aus 36 Studien fanden einen positiven Zusammenhang zwischen Industriezahlungen und Verordnungen.",
+  "n1": "Beobachtungsdaten; allein kein Beweis für Kausalität.",
+  "h2": "GB: KLEINE ZAHLUNGEN BLEIBEN UNSICHTBAR",
+  "x2": "Jede Zuwendung unter 50 £ ist meldefrei. Sie werden über das Jahr nicht addiert.",
+  "eq": "20 × 45 £ = 900 £",
+  "s2": "Jede Zuwendung unter der Schwelle: meldefrei.*",
+  "n2": "*Hypothetisches Beispiel; meldefrei heißt nicht, dass die Zuwendung erlaubt ist.",
+  "h3": "TÜRKEI: GEMELDET, ABER NICHT ÖFFENTLICH",
+  "x3": "Patienten können gemeldete Zahlungen an Ärzte und Einrichtungen nicht namentlich abfragen.",
+  "bd": "WAS MUSS SICH ÄNDERN?",
+  "b": [
+   "Offene Daten nach Empfänger und Einrichtung",
+   "Jahressumme auch für kleine Zahlungen",
+   "Unabhängige Aufsicht und Sanktionen"
+  ],
+  "cl": "TRANSPARENZ DARF NICHT FREIWILLIG SEIN.",
+  "st": "Zahlungen anzunehmen ist an sich keine Korruption. Finanzielle Verbindungen gehören offengelegt.",
+  "src": "Quellen: Mitchell et al., Ann Intern Med, 2021 • UK Department of Health and Social Care, 15.12.2026"
+ },
+ "es": {
+  "t1": "PAGOS DE LA INDUSTRIA:",
+  "t2": "¿QUIÉN COBRA Y CUÁNTO?",
+  "ban": "¡LOS PACIENTES TIENEN DERECHO A SABER!",
+  "co": [
+   "EMPRESA",
+   "FARMACÉUTICA"
+  ],
+  "rx": "RECETA",
+  "rc": [
+   "Médico",
+   "Hospital",
+   "Asociación de pacientes"
+  ],
+  "h1": "PAGOS Y PRESCRIPCIÓN",
+  "big": "88 %",
+  "x1": "89 de 101 análisis en 36 estudios hallaron una asociación positiva entre los pagos de la industria y la prescripción.",
+  "n1": "Datos observacionales; por sí solos no prueban causalidad.",
+  "h2": "REINO UNIDO: LOS PAGOS PEQUEÑOS NO SE VEN",
+  "x2": "Toda transferencia inferior a 50 £ queda exenta. No se suman a lo largo del año.",
+  "eq": "20 × 45 £ = 900 £",
+  "s2": "Cada transferencia está bajo el umbral: exenta.*",
+  "n2": "*Ejemplo hipotético; la exención no significa que el beneficio esté permitido.",
+  "h3": "TURQUÍA: SE DECLARA, PERO NO ES PÚBLICO",
+  "x3": "Los pacientes no pueden consultar por nombre los pagos declarados a médicos e instituciones.",
+  "bd": "¿QUÉ DEBE CAMBIAR?",
+  "b": [
+   "Datos abiertos por receptor e institución",
+   "Suma anual de los pagos pequeños",
+   "Supervisión independiente y sanciones"
+  ],
+  "cl": "LA TRANSPARENCIA NO PUEDE SER OPCIONAL.",
+  "st": "Recibir pagos no es, por sí mismo, corrupción. Los vínculos financieros deben conocerse.",
+  "src": "Fuentes: Mitchell et al., Ann Intern Med, 2021 • UK Department of Health and Social Care, 15/12/2026"
+ },
+ "ru": {
+  "t1": "ВЫПЛАТЫ ФАРМКОМПАНИЙ:",
+  "t2": "КОМУ И СКОЛЬКО?",
+  "ban": "ПАЦИЕНТ ИМЕЕТ ПРАВО ЗНАТЬ!",
+  "co": [
+   "ФАРМ-",
+   "КОМПАНИЯ"
+  ],
+  "rx": "РЕЦЕПТ",
+  "rc": [
+   "Врач",
+   "Больница",
+   "Общество пациентов"
+  ],
+  "h1": "ВЫПЛАТЫ И НАЗНАЧЕНИЯ",
+  "big": "88%",
+  "x1": "В 89 из 101 анализа (36 исследований) выявлена положительная связь между выплатами компаний и назначениями.",
+  "n1": "Наблюдательные данные; сами по себе не доказывают причинность.",
+  "h2": "ВЕЛИКОБРИТАНИЯ: МЕЛКИЕ ВЫПЛАТЫ НЕ ВИДНЫ",
+  "x2": "Любая выплата меньше £50 не раскрывается. За год они не суммируются.",
+  "eq": "20 × £45 = £900",
+  "s2": "Каждая ниже порога: не раскрывается.*",
+  "n2": "*Условный пример; освобождение не означает, что выгода разрешена.",
+  "h3": "ТУРЦИЯ: СООБЩАЮТ, НО НЕ ПУБЛИКУЮТ",
+  "x3": "Пациенты не могут найти по имени выплаты врачам и учреждениям, о которых сообщено регулятору.",
+  "bd": "ЧТО НУЖНО?",
+  "b": [
+   "Открытые данные по получателям и учреждениям",
+   "Годовая сумма мелких выплат",
+   "Независимый контроль и санкции"
+  ],
+  "cl": "ПРОЗРАЧНОСТЬ НЕ МОЖЕТ БЫТЬ ДОБРОВОЛЬНОЙ.",
+  "st": "Получение выплат само по себе не коррупция. Но финансовые связи нельзя скрывать от пациентов.",
+  "src": "Источники: Mitchell et al., Ann Intern Med, 2021 • UK Department of Health and Social Care, 15.12.2026"
+ },
+ "zh": {
+  "t1": "药企付款：",
+  "t2": "付给谁？付多少？",
+  "ban": "患者有权知情！",
+  "co": [
+   "制药",
+   "企业"
+  ],
+  "rx": "处方",
+  "rc": [
+   "医生",
+   "医院",
+   "患者组织"
+  ],
+  "h1": "付款与处方",
+  "big": "88%",
+  "x1": "36项研究的101项分析中，89项发现企业付款与处方行为呈正相关。",
+  "n1": "观察性数据，本身不能证明因果关系。",
+  "h2": "英国：小额付款不公开",
+  "x2": "每笔低于50英镑的付款无需披露，全年也不累计。",
+  "eq": "20 × £45 = £900",
+  "s2": "每笔均低于门槛：无需披露。*",
+  "n2": "*假设示例；免于披露不代表该利益被允许。",
+  "h3": "土耳其：有申报，无公开数据",
+  "x3": "患者无法按姓名查询企业向医生和机构申报的付款。",
+  "bd": "我们要求什么？",
+  "b": [
+   "按收款人和机构公开数据",
+   "小额付款按年累计",
+   "独立监督与处罚"
+  ],
+  "cl": "透明不能靠自愿。",
+  "st": "收受付款本身不等于腐败，但财务关系不应向患者隐瞒。",
+  "src": "资料来源：Mitchell等，Ann Intern Med，2021 • 英国卫生与社会保障部，2026年12月15日"
+ },
+ "ja": {
+  "t1": "製薬企業の支払い：",
+  "t2": "誰に、いくら？",
+  "ban": "患者には知る権利がある！",
+  "co": [
+   "製薬",
+   "企業"
+  ],
+  "rx": "処方箋",
+  "rc": [
+   "医師",
+   "病院",
+   "患者団体"
+  ],
+  "h1": "支払いと処方",
+  "big": "88%",
+  "x1": "36研究・101解析のうち89解析で、企業からの支払いと処方の間に正の関連が認められた。",
+  "n1": "観察データであり、それだけで因果関係は証明されない。",
+  "h2": "英国：少額の支払いは見えない",
+  "x2": "50ポンド未満の提供はすべて報告対象外。年間でも合算されない。",
+  "eq": "20 × £45 = £900",
+  "s2": "毎回が基準額未満：報告対象外。*",
+  "n2": "*仮想例。報告対象外であっても、その利益が許容されるという意味ではない。",
+  "h3": "トルコ：報告はあるが公開されない",
+  "x3": "患者は、医師や機関への支払いを名前で検索できない。",
+  "bd": "求めること",
+  "b": [
+   "受領者・機関ごとの公開データ",
+   "少額支払いの年間合算",
+   "独立した監督と罰則"
+  ],
+  "cl": "透明性を任意にしてはならない。",
+  "st": "支払いを受けること自体は不正ではない。だが金銭関係を患者に隠してはならない。",
+  "src": "出典：Mitchellら、Ann Intern Med、2021 • 英国保健社会福祉省、2026年12月15日"
+ },
+ "hi": {
+  "t1": "दवा कंपनियों के भुगतान:",
+  "t2": "किसे, कितना?",
+  "ban": "मरीज़ को जानने का अधिकार है!",
+  "co": [
+   "दवा",
+   "कंपनी"
+  ],
+  "rx": "पर्चा",
+  "rc": [
+   "डॉक्टर",
+   "अस्पताल",
+   "मरीज़ संगठन"
+  ],
+  "h1": "भुगतान और पर्चे",
+  "big": "88%",
+  "x1": "36 अध्ययनों के 101 विश्लेषणों में से 89 में कंपनी भुगतान और दवा लिखने के बीच सकारात्मक संबंध मिला।",
+  "n1": "अवलोकन आधारित आँकड़े; अकेले कारण-संबंध सिद्ध नहीं करते।",
+  "h2": "ब्रिटेन: छोटे भुगतान दिखते नहीं",
+  "x2": "£50 से कम का हर भुगतान रिपोर्टिंग से बाहर है। साल भर का जोड़ नहीं होता।",
+  "eq": "20 × £45 = £900",
+  "s2": "हर भुगतान सीमा से कम: रिपोर्ट नहीं।*",
+  "n2": "*काल्पनिक उदाहरण; छूट का अर्थ यह नहीं कि लाभ स्वीकार्य है।",
+  "h3": "तुर्किये: रिपोर्ट होती है, पर सार्वजनिक नहीं",
+  "x3": "मरीज़ डॉक्टरों और संस्थानों को किए गए भुगतान नाम से नहीं खोज सकते।",
+  "bd": "हम क्या चाहते हैं?",
+  "b": [
+   "प्राप्तकर्ता और संस्थान के अनुसार खुले आँकड़े",
+   "छोटे भुगतानों का वार्षिक जोड़",
+   "स्वतंत्र निगरानी और दंड"
+  ],
+  "cl": "पारदर्शिता वैकल्पिक नहीं हो सकती।",
+  "st": "भुगतान लेना अपने आप में भ्रष्टाचार नहीं है, पर वित्तीय संबंध मरीज़ से छिपाए नहीं जाने चाहिए।",
+  "src": "स्रोत: Mitchell et al., Ann Intern Med, 2021 • UK Department of Health and Social Care, 15 दिसंबर 2026"
+ }
+}

@@ -1,0 +1,227 @@
+import json, sys, math
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+I = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'hekim-odemeleri-info.i18n.json', encoding='utf-8'))
+OUT = sys.argv[2] if len(sys.argv) > 2 else '.'
+W, H, S = 1080, 1080, 2
+R = lambda v: int(round(v * S))
+BG = "#0A1420"; PANEL = "#0F1E2E"; CY = "#3FD3EC"; YE = "#FFE23A"; RED = "#E0372C"; WH = "#FFFFFF"; GR = "#C9D6E2"
+DJ = "/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf"
+CJK = "/usr/share/fonts/opentype/noto/NotoSansCJK-%s.ttc"
+HI = "/home/claude/klinikfarmakoloji-site/tools/gorsel-kaynak/fonts/noto-sans-devanagari-devanagari-%s-normal.woff2"
+
+
+def mkf(lang):
+    def f(sz, b=False, cond=False, it=False):
+        sz = R(sz)
+        if lang in ('zh', 'ja'):
+            return ImageFont.truetype(CJK % ('Bold' if b else 'Regular'), sz, index=2 if lang == 'zh' else 0)
+        if lang == 'hi':
+            return ImageFont.truetype('/usr/share/fonts/truetype/freefont/FreeSerif%s.ttf' % ('Bold' if b else ''), int(sz * 1.1), layout_engine=ImageFont.Layout.RAQM)
+        if cond: return ImageFont.truetype(DJ % ('Condensed-Bold' if b else 'Condensed'), sz)
+        suf = ('-Bold' if b else '') + ('Oblique' if it and b else '-Oblique' if it else '')
+        return ImageFont.truetype(DJ % suf, sz)
+    return f
+
+
+def wrap(d, text, font, maxw, cjk):
+    toks = list(text) if cjk else text.split(' '); lines = []; cur = ''
+    for t in toks:
+        trial = (cur + t) if cjk else (cur + ' ' + t if cur else t)
+        if d.textlength(trial, font=font) <= R(maxw) or not cur: cur = trial
+        else: lines.append(cur); cur = t
+    lines.append(cur); return lines
+
+
+def fit(d, text, mk, size, maxw, minsz=10, **kw):
+    while d.textlength(text, font=mk(size, **kw)) > R(maxw) and size > minsz: size -= 0.5
+    return mk(size, **kw), size
+
+
+def para(d, x, y, text, mk, size, maxw, maxlines, fill, cjk, b=False, lh=1.28, minsz=11):
+    while True:
+        lines = wrap(d, text, mk(size, b), maxw, cjk)
+        if len(lines) <= maxlines or size <= minsz: break
+        size -= 0.5
+    for k, l in enumerate(lines):
+        d.text((R(x), R(y + k * size * lh)), l, font=mk(size, b), fill=fill)
+    return y + len(lines) * size * lh
+
+
+def glowbox(img, box, col, rad=16, width=3):
+    g = Image.new('RGBA', img.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    gd.rounded_rectangle([R(v) for v in box], radius=R(rad), outline=col, width=R(width + 5))
+    g = g.filter(ImageFilter.GaussianBlur(R(6)))
+    img.alpha_composite(g)
+    d = BD(img)
+    d.rounded_rectangle([R(v) for v in box], radius=R(rad), fill=PANEL, outline=col, width=R(width))
+
+
+# ---------------------------------------------------------------- icons (simple line drawings)
+def ic_chart(d, x, y):
+    for i, h in enumerate((22, 34, 46, 58)):
+        d.rectangle([R(x + i * 16), R(y + 60 - h), R(x + i * 16 + 11), R(y + 60)], fill=CY)
+    d.line([R(x - 2), R(y + 30), R(x + 22), R(y + 16), R(x + 36), R(y + 22), R(x + 62), R(y - 4)], fill=CY, width=R(4))
+    d.polygon([(R(x + 64), R(y - 8)), (R(x + 52), R(y - 4)), (R(x + 62), R(y + 6))], fill=CY)
+
+
+def ic_coins(d, x, y):
+    for k in range(3):
+        cy = y + 44 - k * 15
+        d.ellipse([R(x), R(cy), R(x + 52), R(cy + 18)], fill=PANEL, outline=CY, width=R(4))
+    for k in range(3):
+        cy = y + 52 - k * 15
+        d.ellipse([R(x + 24), R(cy), R(x + 72), R(cy + 16)], fill=PANEL, outline=CY, width=R(4))
+
+
+def ic_laptop(d, x, y):
+    d.rounded_rectangle([R(x + 8), R(y), R(x + 60), R(y + 36)], radius=R(4), outline=CY, width=R(4))
+    d.polygon([(R(x), R(y + 42)), (R(x + 68), R(y + 42)), (R(x + 62), R(y + 50)), (R(x + 6), R(y + 50))], fill=CY)
+    d.rounded_rectangle([R(x + 26), R(y + 14), R(x + 42), R(y + 28)], radius=R(2), fill=CY)
+    d.arc([R(x + 28), R(y + 6), R(x + 40), R(y + 20)], 180, 360, fill=CY, width=R(3))
+
+
+def ic_shield(d, x, y):
+    pts = [(x + 30, y), (x + 60, y + 10), (x + 58, y + 38), (x + 30, y + 62), (x + 2, y + 38), (x, y + 10)]
+    d.polygon([(R(a), R(b)) for a, b in pts], outline=CY, width=R(4))
+    d.line([R(x + 16), R(y + 30), R(x + 27), R(y + 42), R(x + 46), R(y + 20)], fill=CY, width=R(5))
+
+
+def ic_building(d, x, y, mk, co):
+    d.polygon([(R(x), R(y + 20)), (R(x + 70), R(y)), (R(x + 70), R(y + 120)), (R(x), R(y + 120))], fill="#22374D")
+    d.rectangle([R(x + 70), R(y + 10), R(x + 150), R(y + 120)], fill="#2E4A66")
+    for r in range(5):
+        for c in range(3):
+            d.rectangle([R(x + 80 + c * 22), R(y + 20 + r * 19), R(x + 94 + c * 22), R(y + 31 + r * 19)], fill="#7FD9F0")
+        for c in range(2):
+            d.rectangle([R(x + 12 + c * 26), R(y + 34 + r * 16), R(x + 28 + c * 26), R(y + 44 + r * 16)], fill="#5BA9C9")
+    d.rounded_rectangle([R(x + 18), R(y + 52), R(x + 132), R(y + 100)], radius=R(4), fill="#F4F7FA")
+    for k, t in enumerate(co):
+        f, _ = fit(d, t, mk, 17, 104, b=True, cond=True)
+        w = d.textlength(t, font=f); d.text((R(x + 75) - w / 2, R(y + 56 + k * 21)), t, font=f, fill="#0A1420")
+
+
+def ic_rx(d, x, y, mk, rx):
+    d.polygon([(R(x + 10), R(y)), (R(x + 120), R(y + 8)), (R(x + 110), R(y + 128)), (R(x), R(y + 120))], fill="#DDEBF5", outline=CY)
+    f, _ = fit(d, rx, mk, 15, 90, b=True, cond=True)
+    d.text((R(x + 18), R(y + 10)), rx, font=f, fill="#1B3550")
+    d.text((R(x + 16), R(y + 32)), "Rx", font=mk(26, True), fill="#1B3550")
+    for k in range(4):
+        d.line([R(x + 52), R(y + 46 + k * 15), R(x + 100), R(y + 48 + k * 15)], fill="#7A93AA", width=R(2))
+    d.line([R(x + 60), R(y + 108), R(x + 80), R(y + 100), R(x + 92), R(y + 110)], fill="#1B3550", width=R(2))
+
+
+def ic_person(d, x, y, col=CY):
+    d.ellipse([R(x + 9), R(y), R(x + 25), R(y + 16)], fill=col)
+    d.pieslice([R(x), R(y + 18), R(x + 34), R(y + 46)], 180, 360, fill=col)
+
+
+def ic_hosp(d, x, y):
+    d.rectangle([R(x), R(y + 10), R(x + 34), R(y + 34)], fill="#DDEBF5")
+    for c in range(3): d.rectangle([R(x + 4 + c * 10), R(y + 18), R(x + 10 + c * 10), R(y + 24)], fill="#3F86C8")
+    d.rectangle([R(x + 14), R(y), R(x + 20), R(y + 12)], fill=RED); d.rectangle([R(x + 11), R(y + 3), R(x + 23), R(y + 9)], fill=RED)
+
+
+def arrow(d, x1, y1, x2, y2):
+    d.line([R(x1), R(y1), R(x2 - 10), R(y2)], fill=CY, width=R(5))
+    a = math.atan2(y2 - y1, x2 - x1)
+    p = [(x2, y2), (x2 - 16 * math.cos(a) + 9 * math.sin(a), y2 - 16 * math.sin(a) - 9 * math.cos(a)),
+         (x2 - 16 * math.cos(a) - 9 * math.sin(a), y2 - 16 * math.sin(a) + 9 * math.cos(a))]
+    d.polygon([(R(a_), R(b_)) for a_, b_ in p], fill=CY)
+
+
+class BD(ImageDraw.ImageDraw):
+    def text(self, xy, s, font=None, fill=None, anchor=None, **kw):
+        if anchor is None and getattr(font, 'top', False):
+            x, y = xy; return super().text((x, y + font.size * 0.86), s, font=font, fill=fill, anchor='ls', **kw)
+        return super().text(xy, s, font=font, fill=fill, anchor=anchor, **kw)
+
+
+def render(lang, out):
+    T = I[lang]; f0 = mkf(lang); cjk = lang in ('zh', 'ja')
+    def f(*a, **k):
+        fo = f0(*a, **k); fo.top = True; return fo
+    img = Image.new("RGBA", (W * S, H * S), BG); d = BD(img)
+    # faint grid
+    for gx in range(0, W, 36): d.line([R(gx), 0, R(gx), R(H)], fill="#0D1927", width=1)
+    for gy in range(0, H, 36): d.line([0, R(gy), R(W), R(gy)], fill="#0D1927", width=1)
+
+    def ctext(y, t, font, fill):
+        w = d.textlength(t, font=font); d.text(((W * S - w) / 2, R(y)), t, font=font, fill=fill)
+    # title
+    for k, t in enumerate((T['t1'], T['t2'])):
+        fo, _ = fit(d, t, f, 56, 1000, b=True, cond=True); ctext(26 + k * 64, t, fo, WH)
+    # yellow banner (brush-like)
+    fo, sz = fit(d, T['ban'], f, 32, 820, b=True, cond=True); bw = d.textlength(T['ban'], font=fo) / S + 70
+    bx = (W - bw) / 2
+    d.polygon([(R(bx), R(160)), (R(bx + bw), R(156)), (R(bx + bw - 10), R(206)), (R(bx + 8), R(210))], fill=YE)
+    bb = d.textbbox((0, 0), T['ban'], font=fo); d.text(((W * S - (bb[2] - bb[0])) / 2, R(183) - (bb[1] + bb[3]) / 2), T['ban'], font=fo, fill="#111111", anchor='la')
+    # flow
+    ic_building(d, 70, 232, f, T['co'])
+    for k in range(3):
+        cy = 258 + k * 40
+        d.ellipse([R(250), R(cy - 13), R(276), R(cy + 13)], outline=CY, width=R(3)); d.ellipse([R(258), R(cy - 5), R(268), R(cy + 5)], fill=CY)
+        arrow(d, 228, cy, 248, cy); arrow(d, 280, cy, 330, 300)
+    ic_rx(d, 340, 238, f, T['rx'])
+    ys = [242, 296, 350]
+    for k, lab in enumerate(T['rc']):
+        y = ys[k]; arrow(d, 470, 300, 556, y + 22)
+        d.rounded_rectangle([R(560), R(y), R(1010), R(y + 44)], radius=R(10), fill=PANEL, outline=CY, width=R(3))
+        (ic_person if k == 0 else ic_hosp if k == 1 else (lambda dd, x, yy: [ic_person(dd, x - 12, yy), ic_person(dd, x + 14, yy)]))(d, 588, y + 2 if k != 1 else y + 6)
+        fo, _ = fit(d, lab, f, 26, 380, b=True)
+        bb = d.textbbox((0, 0), lab, font=fo); d.text((R(650), R(y + 22) - (bb[1] + bb[3]) / 2), lab, font=fo, fill=WH, anchor='la')
+    # panel 1
+    y = 410
+    img_ = img; glowbox(img, (36, y, 1044, y + 140), CY); d = BD(img)
+    ic_chart(d, 60, y + 40); d.line([R(150), R(y + 16), R(150), R(y + 116)], fill=CY, width=R(3))
+    fo, _ = fit(d, T['h1'], f, 24, 300, b=True, cond=True); d.text((R(170), R(y + 12)), T['h1'], font=fo, fill=WH)
+    fo, _ = fit(d, T['big'], f, 66, 300, b=True); d.text((R(170), R(y + 38)), T['big'], font=fo, fill=YE)
+    d.line([R(480), R(y + 16), R(480), R(y + 96)], fill=CY, width=R(3))
+    para(d, 500, y + 14, T['x1'], f, 21, 520, 4, WH, cjk, lh=1.25)
+    fo, _ = fit(d, T['n1'], f, 15, 900, it=not (cjk or lang == 'hi')); d.text((R(170), R(y + 114)), T['n1'], font=fo, fill=GR)
+    # panel 2
+    y = 562
+    glowbox(img, (36, y, 1044, y + 144), CY); d = BD(img)
+    ic_coins(d, 58, y + 38)
+    fo, _ = fit(d, T['h2'], f, 26, 860, b=True, cond=True); d.text((R(160), R(y + 10)), T['h2'], font=fo, fill="#FF4A3D")
+    para(d, 160, y + 42, T['x2'], f, 20, 860, 2, WH, cjk, lh=1.2)
+    fo, _ = fit(d, T['eq'], f, 34, 300, b=True); ew = d.textlength(T['eq'], font=fo) / S + 44
+    d.rounded_rectangle([R(170), R(y + 86), R(170 + ew), R(y + 120)], radius=R(10), fill=YE)
+    bb = d.textbbox((0, 0), T['eq'], font=fo); d.text((R(192), R(y + 103) - (bb[1] + bb[3]) / 2), T['eq'], font=fo, fill="#111111", anchor='la')
+    sx = 170 + ew + 24; d.line([R(sx - 10), R(y + 84), R(sx - 10), R(y + 120)], fill=CY, width=R(3))
+    para(d, sx, y + 86, T['s2'], f, 18, 1030 - sx, 2, WH, cjk, b=True, lh=1.15)
+    fo, _ = fit(d, T['n2'], f, 13, 860, it=not (cjk or lang == 'hi')); d.text((R(160), R(y + 124)), T['n2'], font=fo, fill=GR)
+    # panel 3
+    y = 718
+    glowbox(img, (36, y, 1044, y + 90), CY); d = BD(img)
+    ic_laptop(d, 62, y + 20); d.line([R(150), R(y + 14), R(150), R(y + 78)], fill=CY, width=R(3))
+    fo, _ = fit(d, T['h3'], f, 27, 860, b=True, cond=True); d.text((R(170), R(y + 8)), T['h3'], font=fo, fill=YE)
+    para(d, 170, y + 42, T['x3'], f, 20, 860, 2, WH, cjk, lh=1.2)
+    # panel 4
+    y = 820
+    glowbox(img, (36, y, 1044, y + 104), CY); d = BD(img)
+    ic_shield(d, 60, y + 22)
+    d.polygon([(R(150), R(y + 26)), (R(442), R(y + 18)), (R(436), R(y + 88)), (R(156), R(y + 92))], fill=RED)
+    fo, _ = fit(d, T['bd'], f, 34, 270, b=True, cond=True)
+    bb = d.textbbox((0, 0), T['bd'], font=fo); d.text((R(296) - (bb[0] + bb[2]) / 2, R(y + 55) - (bb[1] + bb[3]) / 2), T['bd'], font=fo, fill=WH, anchor='la')
+    d.line([R(462), R(y + 14), R(462), R(y + 94)], fill=CY, width=R(3))
+    for k, b in enumerate(T['b']):
+        by = y + 12 + k * 30
+        d.ellipse([R(480), R(by + 7), R(494), R(by + 21)], fill=CY)
+        fo, _ = fit(d, b, f, 21, 530); d.text((R(504), R(by)), b, font=fo, fill=WH)
+    # closing
+    fo, _ = fit(d, T['cl'], f, 40, 1010, b=True, cond=True); ctext(932, T['cl'], fo, WH)
+    fo, _ = fit(d, T['st'], f, 16, 970, b=True, cond=True)
+    sw = d.textlength(T['st'], font=fo) / S + 40; sx = (W - sw) / 2
+    d.polygon([(R(sx), R(984)), (R(sx + sw), R(981)), (R(sx + sw - 6), R(1013)), (R(sx + 4), R(1015))], fill=YE)
+    bb = d.textbbox((0, 0), T['st'], font=fo); d.text(((W * S - (bb[2] - bb[0])) / 2, R(998) - (bb[1] + bb[3]) / 2), T['st'], font=fo, fill="#111111", anchor='la')
+    d.line([R(36), R(1026), R(1044), R(1026)], fill=CY, width=R(2))
+    lat = mkf('en')
+    t = "Prof. Dr. F. Cankat Tulunay  |  klinikfarmakoloji.com"
+    ctext(1030, t, lat(21, True), WH)
+    fo, _ = fit(d, T['src'], f, 12.5, 1010); ctext(1057, T['src'], fo, GR)
+    img.convert("RGB").resize((W, H), Image.LANCZOS).save(out)
+
+
+if __name__ == '__main__':
+    for lang in (sys.argv[3].split(',') if len(sys.argv) > 3 else I):
+        render(lang, f'{OUT}/out_{lang}.png'); print(lang)

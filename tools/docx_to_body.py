@@ -50,7 +50,8 @@ def plain(el): return re.sub(r'\s+', ' ', el.get_text()).strip()
 def is_heading(el, txt):
     only_bold = el.name == 'p' and len(el.contents) == 1 and getattr(el.contents[0], 'name', None) in ('strong', 'b')
     numbered = re.match(r'^\d+(\.\d+)*\.\s+\S', txt) and len(txt) < 110 and not txt.endswith('.')
-    return (only_bold and len(txt) < 140) or numbered or txt in ('Sonuç', 'Giriş', 'Kaynakça', 'Kaynaklar')
+    if el.name in ('h1', 'h2', 'h3', 'h4'): return True
+    return (only_bold and len(txt) < 140 and not txt.endswith('.')) or numbered or txt in ('Sonuç', 'Giriş', 'Kaynakça', 'Kaynaklar')
 
 def convert(docx):
     h = subprocess.run(['pandoc', docx, '-t', 'html', '--wrap=none'], capture_output=True, text=True, check=True).stdout
@@ -100,7 +101,7 @@ def convert(docx):
         if re.match(r'^[^.]{1,40}\s(=|≈)\s', txt) and len(txt) < 80 and not txt.endswith('.'): out.append(P_formula(x)); continue
         if is_heading(el, txt):
             clean = re.sub(r'</?b>', '', x)
-            out.append(P_sub(clean) if re.match(r'^\d+\.\d+\.', txt) else P_head(clean)); continue
+            out.append(P_sub(clean) if (re.match(r'^\d+\.\d+\.', txt) or el.name in ('h2', 'h3', 'h4')) else P_head(clean)); continue
         out.append(P_text(x))
     if refs: out.append(OL(refs))
     return '\n'.join(out)
