@@ -1,4 +1,4 @@
-# Article pictures in 7 languages
+# Article pictures in other languages
 
 Visitors who read the site through the language flags (en, de, es, ru, zh, hi, ja) get the
 article text translated by Google, but words inside a picture can not be translated. So every
@@ -6,6 +6,9 @@ article picture gets seven companion files next to it:
 
     sites/default/files/yazi-gorselleri/2026-10/abc.png        Turkish original
     sites/default/files/yazi-gorselleri/2026-10/abc.en.png     English   (also .de .es .ru .zh .hi .ja)
+
+French (.fr) and Arabic (.ar) flags were added on 2026-12-23; pictures without a .fr/.ar file show the English
+version on those pages.
 
 `tools/image_lang.py` finds these files and makes the page swap them in.
 
