@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1080px;background:#EEF3FA;font-family:Gelasio,serif;color:#14233B;display:flex;flex-direction:column}
+header{background:#12305E;color:#fff;text-align:center;padding:30px 30px 26px;border-bottom:10px solid #C4202F}
+h1{font-size:68px;line-height:1.05;font-weight:700}header p{font-size:34px;font-style:italic;margin-top:6px;color:#DCE7F7}
+main{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:18px;padding:22px 30px 18px}
+.c{background:#fff;border:4px solid var(--k);border-radius:16px;padding:16px 16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.i{width:70px;height:70px;border-radius:50%;background:var(--k);display:grid;place-items:center;flex:none}
+.i svg{width:42px;height:42px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:28px;color:var(--k);margin:8px 0 2px;line-height:1.1}.n{font-size:56px;font-weight:700;color:var(--k);line-height:1.15}.c p{font-size:23px;line-height:1.28}
+.b{--k:#1D4E9E}.r{--k:#C4202F}
+.bars{width:100%;margin:8px 0 8px}.bars div{display:flex;align-items:center;gap:8px;height:33px;font-size:21px;font-weight:700}.bars span{width:86px;text-align:right;flex:none}.bars i{height:22px;border-radius:4px;display:block}
+.q{margin:0 30px;background:#C4202F;color:#fff;border-radius:14px;text-align:center;font-size:29px;font-style:italic;padding:16px}
+footer{text-align:center;font-weight:700;font-size:25px;color:#12305E;padding:12px 0 16px}
+</style><header><h1>B6 VİTAMİNİ</h1><p>Fayda ve zararları</p></header><main>
+<div class="c b"><div class="i"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-4 5 5 0 0 1 9 4c-2 4.500-9 9-9 9z"/></svg></div><h2>Günlük ihtiyaç</h2><div class="n">1,3-2 mg</div><p>Yetişkin, gebe ve emziren için. Dengeli beslenmeyle karşılanır.</p></div>
+<div class="c b"><div class="i"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17v.1"/></svg></div><h2>Günlük üst sınır</h2><div class="n">12 mg</div><p>EFSA, 2023. Genel nüfus için, tüm kaynakların toplamı.</p></div>
+<div class="c r"><div class="i"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="20" rx="4"/><path d="M8 12h8"/></svg></div><h2>Nöropati ilacında</h2><div class="bars"><div><span>12 mg</span><i style="width:5px;background:#1D4E9E"></i></div><div><span>250 mg</span><i style="width:95px;background:#E0636E"></i></div><div><span>500 mg</span><i style="width:190px;background:#C4202F"></i></div></div><p>Günde 1-2 tablet Extudine Plus: üst sınırın <b>21-42 katı</b> B6.</p></div>
+<div class="c b"><div class="i"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 6 6"/></svg></div><h2>Kanıt ne diyor?</h2><p><b>Alfa lipoik asit:</b> 6 ayda belirtilere etkisi muhtemelen çok az ya da yok.</p><p style="margin-top:8px"><b>B vitaminleri:</b> etkisi belirsiz.</p></div>
+<div class="c r"><div class="i"><svg viewBox="0 0 24 24"><path d="M7 12V6a1.500 1.500 0 0 1 3 0v5V4a1.500 1.500 0 0 1 3 0v7V5a1.500 1.500 0 0 1 3 0v7V8a1.500 1.500 0 0 1 3 0v7a7 7 0 0 1-7 7c-3 0-4.500-1.500-6-4l-2.500-4a1.500 1.500 0 0 1 2.500-1.500z"/></svg></div><h2>Uyarı belirtileri</h2><p>El ve ayaklarda <b>uyuşma, karıncalanma, yanma</b>; yürürken <b>denge kaybı</b>. Hekime başvurun.</p></div>
+<div class="c b"><div class="i"><svg viewBox="0 0 24 24"><path d="M9 4H6v17h12V4h-3M9 3h6v3H9zM9 13l2 2 4-4"/></svg></div><h2>Önce ölç, sonra ver</h2><p>Eksik olan vitamin saptanmalı ve o verilmeli. Dozu ve süreyi hekiminize sorun.</p></div>
+</main><div class="q">"Vitaminde de zehiri ilaçtan ayıran şey dozdur."</div><footer>klinikfarmakoloji.com</footer></html>
