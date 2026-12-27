@@ -1,0 +1,308 @@
+{
+ "en": {
+  "t": "CUBA’S ALZHEIMER’S DRUG",
+  "s": "NeuralCIM: big news, weak evidence",
+  "a": [
+   "Unusually large effect",
+   "Advantage over placebo (ADAS-Cog, points)",
+   "NeuralCIM (48 weeks)",
+   "Donepezil (26 weeks)",
+   "Different studies; not a direct comparison"
+  ],
+  "b": [
+   "Weak points",
+   "Only 170 patients, one country",
+   "Diagnosis not confirmed by biomarkers",
+   "Analysed by the manufacturer",
+   "Brain shrinkage not slowed",
+   "Inconsistencies in the tables"
+  ],
+  "c": [
+   "We have seen this before",
+   "Lung cancer vaccine (CIMAvax)",
+   "From the same centre. In phase III, the survival difference was not significant in the standard analysis (HR 0.82; p = 0.10).",
+   "Yet many patients travelled to Cuba in hope."
+  ],
+  "d": [
+   "To patients and families",
+   "Do not seek this drug",
+   "Do not travel to Cuba for it",
+   "Do not pay intermediaries",
+   "Do not stop your current treatment",
+   "Ask your doctor"
+  ],
+  "q": "“A licence does not mean that efficacy has been proven.”"
+ },
+ "de": {
+  "t": "KUBAS ALZHEIMER-MITTEL",
+  "s": "NeuralCIM: große Schlagzeile, schwache Evidenz",
+  "a": [
+   "Ungewöhnlich großer Effekt",
+   "Vorteil gegenüber Placebo (ADAS-Cog, Punkte)",
+   "NeuralCIM (48 Wochen)",
+   "Donepezil (26 Wochen)",
+   "Verschiedene Studien; kein direkter Vergleich"
+  ],
+  "b": [
+   "Schwachstellen",
+   "Nur 170 Patienten, ein Land",
+   "Diagnose nicht durch Biomarker bestätigt",
+   "Auswertung durch den Hersteller",
+   "Hirnschwund nicht verlangsamt",
+   "Widersprüche in den Tabellen"
+  ],
+  "c": [
+   "Das kennen wir schon",
+   "Lungenkrebs-Impfstoff (CIMAvax)",
+   "Aus demselben Zentrum. In Phase III war der Überlebensunterschied in der Standardanalyse nicht signifikant (HR 0,82; p = 0,10).",
+   "Trotzdem reisten viele Patienten voller Hoffnung nach Kuba."
+  ],
+  "d": [
+   "An Patienten und Angehörige",
+   "Suchen Sie nicht nach diesem Mittel",
+   "Reisen Sie dafür nicht nach Kuba",
+   "Zahlen Sie kein Geld an Vermittler",
+   "Setzen Sie Ihre Therapie nicht ab",
+   "Fragen Sie Ihren Arzt"
+  ],
+  "q": "„Eine Zulassung beweist noch keine Wirksamkeit.“"
+ },
+ "es": {
+  "t": "EL FÁRMACO CUBANO CONTRA EL ALZHEIMER",
+  "s": "NeuralCIM: gran noticia, evidencia débil",
+  "a": [
+   "Efecto inusualmente grande",
+   "Ventaja sobre placebo (ADAS-Cog, puntos)",
+   "NeuralCIM (48 semanas)",
+   "Donepezilo (26 semanas)",
+   "Estudios distintos; no es comparación directa"
+  ],
+  "b": [
+   "Puntos débiles",
+   "Solo 170 pacientes, un país",
+   "Diagnóstico sin confirmar con biomarcadores",
+   "Análisis hecho por el fabricante",
+   "No frenó la atrofia cerebral",
+   "Contradicciones en las tablas"
+  ],
+  "c": [
+   "Esto ya lo vimos",
+   "Vacuna contra el cáncer de pulmón (CIMAvax)",
+   "Del mismo centro. En fase III, la diferencia de supervivencia no fue significativa en el análisis estándar (HR 0,82; p = 0,10).",
+   "Aun así, muchos pacientes viajaron a Cuba con esperanza."
+  ],
+  "d": [
+   "A pacientes y familiares",
+   "No busque este medicamento",
+   "No viaje a Cuba por él",
+   "No pague a intermediarios",
+   "No deje su tratamiento actual",
+   "Consulte a su médico"
+  ],
+  "q": "«Un registro no significa que la eficacia esté demostrada.»"
+ },
+ "fr": {
+  "t": "LE MÉDICAMENT CUBAIN CONTRE ALZHEIMER",
+  "s": "NeuralCIM : grande annonce, preuves faibles",
+  "a": [
+   "Un effet anormalement grand",
+   "Avantage sur le placebo (ADAS-Cog, points)",
+   "NeuralCIM (48 semaines)",
+   "Donépézil (26 semaines)",
+   "Études différentes ; pas de comparaison directe"
+  ],
+  "b": [
+   "Points faibles",
+   "Seulement 170 patients, un seul pays",
+   "Diagnostic non confirmé par biomarqueurs",
+   "Analyse faite par le fabricant",
+   "Atrophie cérébrale non ralentie",
+   "Incohérences dans les tableaux"
+  ],
+  "c": [
+   "Du déjà-vu",
+   "Vaccin contre le cancer du poumon (CIMAvax)",
+   "Issu du même centre. En phase III, la différence de survie n’était pas significative dans l’analyse standard (HR 0,82 ; p = 0,10).",
+   "Pourtant, de nombreux patients sont partis à Cuba, pleins d’espoir."
+  ],
+  "d": [
+   "Aux patients et aux proches",
+   "Ne cherchez pas ce médicament",
+   "N’allez pas à Cuba pour l’obtenir",
+   "Ne payez pas d’intermédiaires",
+   "N’arrêtez pas votre traitement actuel",
+   "Consultez votre médecin"
+  ],
+  "q": "« Une autorisation ne prouve pas l’efficacité. »"
+ },
+ "ru": {
+  "t": "КУБИНСКОЕ ЛЕКАРСТВО ОТ АЛЬЦГЕЙМЕРА",
+  "s": "NeuralCIM: громкая новость, слабые данные",
+  "a": [
+   "Необычно большой эффект",
+   "Преимущество над плацебо (ADAS-Cog, баллы)",
+   "NeuralCIM (48 недель)",
+   "Донепезил (26 недель)",
+   "Разные исследования; не прямое сравнение"
+  ],
+  "b": [
+   "Слабые места",
+   "Всего 170 пациентов, одна страна",
+   "Диагноз не подтверждён биомаркерами",
+   "Анализ провёл производитель",
+   "Атрофия мозга не замедлилась",
+   "Противоречия в таблицах"
+  ],
+  "c": [
+   "Это уже было",
+   "Вакцина от рака лёгкого (CIMAvax)",
+   "Из того же центра. В фазе III различие в выживаемости при стандартном анализе было незначимым (HR 0,82; p = 0,10).",
+   "И всё же многие пациенты с надеждой ехали на Кубу."
+  ],
+  "d": [
+   "Пациентам и близким",
+   "Не ищите это лекарство",
+   "Не ездите за ним на Кубу",
+   "Не платите посредникам",
+   "Не прекращайте текущее лечение",
+   "Посоветуйтесь с врачом"
+  ],
+  "q": "«Регистрация не означает, что эффективность доказана»."
+ },
+ "zh": {
+  "t": "古巴的阿尔茨海默病药物",
+  "s": "NeuralCIM：新闻很大，证据薄弱",
+  "a": [
+   "效应异常之大",
+   "优于安慰剂的幅度（ADAS-Cog，分）",
+   "NeuralCIM（48周）",
+   "多奈哌齐（26周）",
+   "来自不同研究，并非直接比较"
+  ],
+  "b": [
+   "证据的薄弱之处",
+   "仅170名患者，单一国家",
+   "诊断未经生物标志物证实",
+   "由生产商进行分析",
+   "脑萎缩未减缓",
+   "表格中存在矛盾"
+  ],
+  "c": [
+   "似曾相识",
+   "肺癌疫苗（CIMAvax）",
+   "出自同一中心。III期试验的标准分析中，生存差异无统计学意义（HR 0.82；p = 0.10）。",
+   "但仍有许多患者满怀希望前往古巴。"
+  ],
+  "d": [
+   "致患者及家属",
+   "不要寻求这种药物",
+   "不要为此前往古巴",
+   "不要付钱给中介",
+   "不要停用现有治疗",
+   "请咨询您的医生"
+  ],
+  "q": "“获得批准并不等于疗效已被证实。”"
+ },
+ "ja": {
+  "t": "キューバのアルツハイマー病薬",
+  "s": "NeuralCIM：大きなニュース、弱い根拠",
+  "a": [
+   "異例に大きな効果",
+   "プラセボとの差（ADAS-Cog、点）",
+   "NeuralCIM（48週）",
+   "ドネペジル（26週）",
+   "別々の試験であり、直接比較ではない"
+  ],
+  "b": [
+   "根拠の弱点",
+   "患者は170人のみ、1か国",
+   "バイオマーカーによる診断確認なし",
+   "解析は製造元が実施",
+   "脳萎縮は抑えられず",
+   "表の中に矛盾がある"
+  ],
+  "c": [
+   "以前にも見た光景",
+   "肺がんワクチン（CIMAvax）",
+   "同じセンターの製品。第III相の標準解析では生存期間の差は有意ではなかった（HR 0.82、p = 0.10）。",
+   "それでも多くの患者が希望を抱いてキューバへ渡った。"
+  ],
+  "d": [
+   "患者さんとご家族へ",
+   "この薬を探し求めないで",
+   "そのためにキューバへ行かないで",
+   "仲介業者にお金を払わないで",
+   "現在の治療をやめないで",
+   "主治医に相談を"
+  ],
+  "q": "「承認は、有効性の証明を意味しない。」"
+ },
+ "hi": {
+  "t": "क्यूबा की अल्ज़ाइमर दवा",
+  "s": "NeuralCIM: बड़ी ख़बर, कमज़ोर प्रमाण",
+  "a": [
+   "असामान्य रूप से बड़ा असर",
+   "प्लेसीबो से बढ़त (ADAS-Cog, अंक)",
+   "NeuralCIM (48 सप्ताह)",
+   "डोनेपेज़िल (26 सप्ताह)",
+   "अलग-अलग अध्ययन; सीधी तुलना नहीं"
+  ],
+  "b": [
+   "प्रमाण की कमज़ोरियाँ",
+   "केवल 170 मरीज़, एक ही देश",
+   "बायोमार्कर से निदान की पुष्टि नहीं",
+   "विश्लेषण निर्माता ने किया",
+   "मस्तिष्क का सिकुड़ना धीमा नहीं हुआ",
+   "तालिकाओं में विरोधाभास"
+  ],
+  "c": [
+   "ऐसा पहले भी हुआ है",
+   "फेफड़ों के कैंसर का टीका (CIMAvax)",
+   "उसी केंद्र का उत्पाद। फेज़ III के मानक विश्लेषण में जीवित रहने का अंतर सार्थक नहीं था (HR 0.82; p = 0.10)।",
+   "फिर भी कई मरीज़ उम्मीद लेकर क्यूबा गए।"
+  ],
+  "d": [
+   "मरीज़ों और परिजनों से",
+   "इस दवा की तलाश न करें",
+   "इसके लिए क्यूबा न जाएँ",
+   "बिचौलियों को पैसे न दें",
+   "अपना मौजूदा इलाज बंद न करें",
+   "अपने डॉक्टर से पूछें"
+  ],
+  "q": "“मंज़ूरी मिलने का अर्थ यह नहीं कि असर सिद्ध हो गया।”"
+ },
+ "ar": {
+  "t": "دواء كوبا لمرض ألزهايمر",
+  "s": "NeuralCIM: خبر كبير وأدلة ضعيفة",
+  "a": [
+   "تأثير كبير على نحو غير معتاد",
+   "التفوق على الدواء الوهمي (ADAS-Cog، نقاط)",
+   "NeuralCIM (48 أسبوعًا)",
+   "دونيبيزيل (26 أسبوعًا)",
+   "دراسات مختلفة؛ ليست مقارنة مباشرة"
+  ],
+  "b": [
+   "نقاط ضعف الأدلة",
+   "170 مريضًا فقط، بلد واحد",
+   "لم يُؤكَّد التشخيص بالمؤشرات الحيوية",
+   "الشركة المنتجة هي من حلّل البيانات",
+   "لم يتباطأ ضمور الدماغ",
+   "تناقضات داخل الجداول"
+  ],
+  "c": [
+   "رأينا هذا من قبل",
+   "لقاح سرطان الرئة (CIMAvax)",
+   "من المركز نفسه. في المرحلة الثالثة لم يكن فرق البقاء ذا دلالة في التحليل المعياري <bdi dir=ltr>(HR 0.82; p = 0.10)</bdi>.",
+   "ومع ذلك سافر كثير من المرضى إلى كوبا بحثًا عن الأمل."
+  ],
+  "d": [
+   "إلى المرضى وذويهم",
+   "لا تبحثوا عن هذا الدواء",
+   "لا تسافروا إلى كوبا من أجله",
+   "لا تدفعوا المال للوسطاء",
+   "لا توقفوا علاجكم الحالي",
+   "استشيروا طبيبكم"
+  ],
+  "q": "«الترخيص لا يعني أن الفعالية قد ثبتت.»"
+ }
+}
