@@ -1,0 +1,50 @@
+import asyncio
+R,B,N='#B3261E','#1E4E9C','#142F5C'
+def man(x,y,c,s=1,o=1): return f'<g transform="translate({x},{y}) scale({s})" fill="{c}" opacity="{o}"><circle cx="0" cy="-9" r="6.2"/><path d="M-10 13 C-10 0 10 0 10 13 Z"/></g>'
+def crowd(n,on,c,cols,w,h,s=1):
+    out='';
+    for i in range(n):
+        out+=man(14*s+(i%cols)*w,20*s+(i//cols)*h,c if i<on else '#C5CCD8',s)
+    rows=-(-n//cols); return f'<svg width="{cols*w+4}" height="{rows*h+4}">{out}</svg>'
+def step(n,l,svg,c): return f'<div class="st"><div class="sv">{svg}</div><b style="color:{c}">{n}</b><span>{l}</span></div>'
+arr=lambda c:f'<svg class="ar" width="22" height="26"><path d="M3 9h9V3l9 10-9 10v-6H3z" fill="{c}"/></svg>'
+flow1=arr(R).join([step(30,'listedeki üye',crowd(30,30,R,10,10.5,17,.5),R),step(7,'Kurumun çağırdığı',crowd(7,7,R,4,24,31,1),R),step(4,'toplantıyı açan',crowd(4,4,R,2,26,31,1),R),step(3,'karar oyu',crowd(3,3,R,3,29,38,1.25),R)])
+flow2=arr(B).join([step(11,'asıl üye',crowd(11,11,B,6,16,26,.72),B),step(11,'hepsi çağrılır',crowd(11,11,B,6,16,26,.72),B),step(8,'toplantıyı açan',crowd(8,8,B,4,24,31,1),B),step(5,'karar oyu',crowd(5,5,B,3,26,31,1),B)])
+I=lambda p:f'<svg viewBox="0 0 48 48" width="50" height="50" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
+ic=[I('<circle cx="24" cy="17" r="11"/><path d="M17 27l-4 16 11-6 11 6-4-16M19 17l4 4 7-8"/>'),
+ I('<rect x="10" y="21" width="28" height="21" rx="3"/><path d="M16 21v-6a8 8 0 0 1 16 0v6M24 29v6"/>'),
+ I('<circle cx="20" cy="20" r="13"/><path d="M30 30l12 12M14 20h12M14 14.500h9M14 25.500h7"/>'),
+ I('<path d="M12 5h17l8 8v30H12zM28 5v9h9M18 22h13M18 29h13M18 36h8"/>'),
+ I('<path d="M24 6v36M14 42h20M8 13h32M8 13l-5 14h11zM40 13l-6 14h11z"/>'),
+ I('<rect x="7" y="10" width="34" height="32" rx="3"/><path d="M7 19h34M16 5v9M32 5v9"/><text x="24" y="37" font-size="17" fill="#fff" stroke="none" text-anchor="middle" font-weight="bold">3</text>')]
+bar='<div class="bar"><i style="flex:40;background:#1E4E9C">40</i><i style="flex:30;background:#4774B8">30</i><i style="flex:20;background:#B3261E">20</i><i style="flex:10;background:#D4655E">10</i></div><small>alan · yöntem · dosya · kamu yararı</small>'
+P=[(B,'LİYAKAT ÖLÇÜLSÜN','Asgari koşul, puanlama ve uygulamalı dosya sınavı.'+bar),
+(R,'ÜYE DEĞİŞTİRİLEMESİN','Bütün asıl üyeler çağrılır. Görüşü beğenilmeyen üye değiştirilemez.'),
+(B,'İNCELEME GERÇEK OLSUN','En az üç Kurum uzmanı, ayrı imza; ayrıca bağımsız dış rapor.'),
+(R,'KARAR GEREKÇELİ OLSUN','Bilimsel görüşten ayrılan Kurum nedenini yazar. Rapor yayımlanır.'),
+(B,'FARMAKOEKONOMİ AYRI','Maliyet ruhsatı etkilemez. Bağımsız rapor, fiyat ve geri ödeme kararına ışık tutar.'),
+(R,'BAŞKANA 3 YIL GÜVENCE','Süresi dolmadan görevden alma, yalnız yazılı ve yayımlanan gerekçeyle.')]
+cards=''.join(f'<div class="c" style="border-color:{c}"><div class="h" style="background:{c}">{ic[i]}<b>{t}</b></div><div class=p>{d}</div></div>' for i,(c,t,d) in enumerate(P))
+html=f'''<meta charset=utf8><style>*{{box-sizing:border-box;margin:0}}body{{width:1080px;height:1080px;font-family:"Liberation Serif",serif;background:#EEF3FB;color:#1b2435;display:flex;flex-direction:column}}
+.top{{background:{N};color:#fff;text-align:center;padding:14px 20px 12px;border-bottom:8px solid {R}}}.top h1{{font-size:42px;line-height:1.08}}.top p{{font-size:26px;margin-top:4px;color:#D5E1F7}}
+.m{{flex:1;padding:14px 22px;display:flex;flex-direction:column;gap:14px}}
+.f{{background:#fff;border:3px solid;border-radius:14px;display:flex;align-items:center;height:128px;overflow:hidden}}
+.f .l{{width:168px;height:100%;color:#fff;font-size:28px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1}}
+.fl{{flex:1;display:flex;align-items:center;justify-content:space-around;padding:0 8px}}.st{{width:182px;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:12px}}.sv{{height:68px;display:flex;align-items:center;justify-content:center}}.st b{{font-size:50px;line-height:1}}.st span{{grid-column:1/3;text-align:center;font-size:22px}}
+.n{{text-align:center;font-size:20px;color:#46536b;margin:-6px 0 -4px}}
+.g{{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px}}.c{{background:#fff;border:3px solid;border-radius:14px;overflow:hidden}}.h{{color:#fff;display:flex;align-items:center;gap:10px;padding:7px 12px;height:64px}}.h svg{{flex:none}}.h b{{font-size:24px;line-height:1.08}}.p{{font-size:27px;line-height:1.17;padding:11px 14px}}
+.bar{{display:flex;margin-top:7px;height:30px;border-radius:5px;overflow:hidden}}.bar i{{color:#fff;font:bold 18px "Liberation Serif";display:flex;align-items:center;justify-content:center}}small{{font-size:19px;white-space:nowrap;color:#46536b}}
+.q{{background:{R};color:#fff;text-align:center;font-size:30px;font-weight:bold;padding:9px}}.b{{background:{N};color:#fff;text-align:center;font-size:23px;padding:6px}}</style>
+<div class=top><h1>TİTCK RUHSAT KOMİSYONLARI<br>İÇİN ÖNERİLER</h1><p>Prof. Dr. F. Cankat Tulunay</p></div>
+<div class=m><div class=f style="border-color:{R}"><div class=l style="background:{R}">BUGÜN</div><div class=fl>{flow1}</div></div>
+<div class=f style="border-color:{B}"><div class=l style="background:{B}">ÖNERİ</div><div class=fl>{flow2}</div></div>
+<div class=n>Bugünkü kuralın nasıl işleyebileceğini gösteren kurmaca örnek; öneri: Ana Komisyon</div><div class=g>{cards}</div></div>
+<div class=q>Unvan değil liyakat, takdir değil gerekçe</div><div class=b>klinikfarmakoloji.com</div>'''
+open('g.html','w').write(html)
+from playwright.async_api import async_playwright
+async def go():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1080,'height':1080})
+        await pg.goto('file:///home/claude/w/g.html'); print(await pg.evaluate("[document.body.scrollHeight,[...document.querySelectorAll('.c,.st,.f')].filter(e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)]"))
+        await pg.screenshot(path='TITCK_Ruhsat_Komisyonlari_Gorsel.png'); await b.close()
+asyncio.run(go())
